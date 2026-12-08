@@ -1,4 +1,4 @@
-.body{
+body{
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -6,11 +6,12 @@
 
 .container{
     flex: 1;
+    min-width: 0;
 }
 
 .navbar{
     position: relative;
-    height: 5rem;
+    min-height: 5rem;
     background-color: white;
 }
 
@@ -31,8 +32,8 @@
 
 .footer {
     margin-top: auto;
+    flex-shrink: 0;
 }
-
 
 .f-info-links a{
     text-decoration: none;
@@ -44,27 +45,31 @@
     
 }
 .f-info-links,.f-info-socials, .f-info-brand{
-    width: 100%;
+    flex: 1 1 14rem;
+    min-width: 0;
     vertical-align: middle;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
 }
 
 
 .f-info-socials i{
-    margin-right: 1rem;
-     font-size: 1.2rem;
-     color: #222222;
+    font-size: 1.2rem;
+    color: #222222;
 }
 .f-info{
-    height: 8rem;
+    min-height: 8rem;
+    height: auto;
     display: flex;
     background-color: #ebebeb;
     flex-wrap: wrap;
     justify-content: center;
     text-align: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
 }
 
 /* cards*/
@@ -89,7 +94,8 @@
 
 .card-body{
     padding:0 !important;
-    width: 200% !important;
+    width: 100% !important;
+    min-width: 0;
 }
 
 .card-text p {
@@ -112,7 +118,7 @@
 
 /* show page */
 .show-img{
-    width: 200% !important;
+    width: 100% !important;
     height: 15rem !important;
     object-fit: cover !important;
     border-radius: 1rem !important;
@@ -127,5 +133,237 @@
 .show-card{
     padding-left: 0 !important;
     padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 48rem;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
 
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+.row > * {
+    min-width: 0;
+}
+
+body #filters {
+    gap: 1rem;
+}
+
+#filters .filter {
+    margin: 1.25rem 0 0;
+}
+
+#filters .tax-toggle {
+    margin: 1rem 0 0 auto;
+}
+
+.listing-card:not(.show-card) .card-img-top {
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+}
+
+.navbar > .container-fluid > .navbar-search {
+    width: min(34rem, 48vw);
+}
+
+.navbar .search-container,
+.navbar #listing-search-form {
+    width: 100%;
+}
+
+.navbar .search-inp {
+    width: min(20rem, 60%);
+    min-width: 0;
+}
+
+@media (max-width: 1199.98px) {
+    .navbar {
+        height: auto;
+        padding-block: 0.5rem;
+    }
+
+    .navbar > .container-fluid {
+        flex-wrap: wrap;
+    }
+
+    .navbar .navbar-collapse {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .navbar > .container-fluid > .navbar-search {
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        order: 2;
+        flex: 0 0 100%;
+        width: 100%;
+        margin: 0.5rem 0 !important;
+    }
+
+    .navbar .navbar-collapse {
+        order: 3;
+    }
+
+    .navbar .search-inp {
+        flex: 1 1 auto;
+        width: auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .navbar > .container-fluid > .navbar-search {
+        order: 0;
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+        margin: 0 !important;
+    }
+
+    .navbar .search-inp {
+        flex: 1 1 0;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    .navbar .search-btn {
+        min-height: 2rem;
+        padding: 0 0.55rem;
+        font-size: 0.85rem;
+    }
+
+    .navbar .search-btn i {
+        margin: 0;
+    }
+
+    .navbar .search-btn-label {
+        display: none;
+    }
+
+    .navbar .navbar-toggler {
+        order: 1;
+        flex: 0 0 auto;
+        margin-left: 0;
+        padding: 0.25rem 0.4rem;
+    }
+
+    .navbar .navbar-collapse {
+        order: 2;
+    }
+
+    .navbar .navbar-collapse > .navbar-nav {
+        width: 100%;
+        align-items: flex-start;
+        margin-left: 0 !important;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        padding-block: 0.5rem;
+    }
+
+    .navbar .search-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding-inline: 0.55rem;
+    }
+
+    .search-suggestions {
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+
+    body #filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding-bottom: 0.75rem;
+        scrollbar-width: thin;
+    }
+
+    #filters .filter,
+    #filters .tax-toggle {
+        flex: 0 0 auto;
+    }
+
+    #filters .tax-toggle {
+        margin-left: 0.5rem;
+    }
+
+    .col-8.offset-3,
+    .col-8.offset-2,
+    .col-6.offset-3,
+    .col-6.offset-2 {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .show-card {
+        width: 100% !important;
+        max-width: 100%;
+        margin-inline: auto !important;
+    }
+
+    .show-img {
+        height: auto !important;
+        aspect-ratio: 4 / 3;
+    }
+
+    .btns {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .btns .offset-3,
+    .btns .offset-5 {
+        margin-left: 0 !important;
+    }
+
+    .btns .col-1 {
+        width: auto;
+    }
+
+    .row .card.col-5 {
+        width: 100%;
+        margin-left: 0 !important;
+    }
+
+    .alert.col-6.offset-3 {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .f-info {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .f-info-links,
+    .f-info-socials,
+    .f-info-brand {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .f-info-links {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .btns > * {
+        max-width: 100%;
+    }
 }
