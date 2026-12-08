@@ -28,6 +28,10 @@
     display: none;
   }
 
+  .base-price{
+    display: inline;
+  }
+
   .tax-toggle{
     border: 1px solid black;
     border-radius: 1rem;
@@ -94,7 +98,8 @@
   <div class="card-body">
     <p class="card-text plus-jakarta-sans"><b><%= listing.title %></b>
     <br>
-   &#8377;<%= listing.price.toLocaleString('en-IN') %> / Night <i class="tax-info">&nbsp; +18% GST</i>
+   <% const priceWithGst = Math.round(listing.price * 1.18); %>
+   <span class="base-price">&#8377;<%= listing.price.toLocaleString('en-IN') %></span><span class="tax-info">&#8377;<%= priceWithGst.toLocaleString('en-IN') %> (18% GST)</span> / Night
     </p>
   </div>
 </div>
@@ -102,10 +107,14 @@
  <% } %>
  <script>
   let taxSwitch = document.getElementById('switchCheckDefault');
-  taxSwitch.addEventListener('click', () => {
-    let taxInfo = document.getElementsByClassName('tax-info');
-   for(info of taxInfo)
-     info.style.display = taxSwitch.checked ? 'inline' : 'none';
+  taxSwitch.addEventListener('change', () => {
+    let showTax = taxSwitch.checked;
+    for (let price of document.getElementsByClassName('base-price')) {
+      price.style.display = showTax ? 'none' : 'inline';
+    }
+    for (let info of document.getElementsByClassName('tax-info')) {
+      info.style.display = showTax ? 'inline' : 'none';
+    }
   })
  </script>
 </div>
