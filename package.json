@@ -13,6 +13,7 @@
  "author": "",
  "license": "ISC",
  "dependencies": {
+  "@google/genai": "^3.8.0",
   "cloudinary": "^1.41.3",
   "connect-flash": "^0.1.1",
   "connect-mongo": "^4.1.0",
@@ -20,6 +21,7 @@
   "ejs": "^4.0.1",
   "ejs-mate": "^4.0.0",
   "express": "^5.2.1",
+  "express-rate-limit": "^8.7.5",
   "express-session": "^1.19.0",
   "joi": "^18.0.2",
   "method-override": "^3.0.0",

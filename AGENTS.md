@@ -89,7 +89,8 @@ Middleware lives in `middleware.js`.
 
 | Method and path | Middleware | Controller |
 |---|---|---|
-| `GET /listings` | — | `index` — `Listing.find({})`, renders `listings/index.ejs` |
+| `GET /listings/search-suggestions?q=...` | — | `searchSuggestions` — AI suggestions for a partial query |
+| `GET /listings` | — | `index` — loads all listings or applies AI-interpreted search filters, renders `listings/index.ejs` |
 | `POST /listings` | `isLoggedIn`, `validateListing`, `upload.single("listing[image]")` | `createListing` — owner is `req.user._id`, image comes from `req.file` |
 | `GET /listings/new` | `isLoggedIn` | `renderNewform` |
 | `GET /listings/:id` | — | `showListing` |
@@ -154,7 +155,7 @@ These exist in the templates and client script only:
 
 `Readme.md` describes those as product features. Trust the controllers when they disagree with the README.
 
-The navbar search submits `GET /listings?q=...`. Simple keyword searches filter listing text fields in MongoDB; constraint-style natural-language searches are interpreted by Gemini using `GEMINI_API_KEY` and then applied as MongoDB filters. Keep the key in the deployment environment, never in source control.
+The navbar search submits `GET /listings?q=...`. Gemini interprets non-empty queries into keyword, city/location, country, nightly price, and average-review-rating filters, which are applied in MongoDB. AI suggestions are requested from `/listings/search-suggestions` after a 500 ms client debounce. Keep `GEMINI_API_KEY` in the deployment environment, never in source control.
 
 ## Layout of the repo
 

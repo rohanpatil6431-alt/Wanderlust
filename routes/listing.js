@@ -8,6 +8,9 @@ const { isLoggedIn, isOwner, validateListing } = require('../middleware.js');
 const multer = require('multer');
 const { storage } = require('../cloudconfig.js');
 const upload = multer({ storage });
+
+router.get('/search-suggestions', wrapAsync(listingController.searchSuggestions));
+
 router.route('/')
     .get(wrapAsync(listingController.index))
     .post(isLoggedIn, validateListing,upload.single("listing[image]"), wrapAsync(listingController.createListing));

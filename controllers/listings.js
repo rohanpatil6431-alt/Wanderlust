@@ -1,15 +1,15 @@
 const Listing = require('../models/listing');
+const Review = require('../models/review.js');
 const ExpressError = require('../utils/ExpressError.js');
 const {
     buildListingFilter,
-    interpretNaturalLanguageSearch,
-    isNaturalLanguageSearch
+    generateSearchSuggestions,
+    interpretNaturalLanguageSearch
 } = require('../utils/listingSearch.js');
 
 const DEFAULT_IMAGE_URL = "https://images.unsplash.com/photo-1501785888041-af3ef285b470";
 
-
-module.exports.index = async (req, res) => {
+function getSearchQuery(req) {
     const rawQuery = req.query.q;
     if (rawQuery !== undefined && typeof rawQuery !== 'string') {
         throw new ExpressError(400, 'Search query must be a single text value.');
@@ -20,21 +20,58 @@ module.exports.index = async (req, res) => {
         throw new ExpressError(400, 'Search query must be 200 characters or fewer.');
     }
 
+    return searchQuery;
+}
+
+module.exports.index = async (req, res) => {
     let filter = {};
     let searchMode = '';
+    const searchQuery = getSearchQuery(req);
     if (searchQuery) {
-        if (isNaturalLanguageSearch(searchQuery)) {
-            const interpretation = await interpretNaturalLanguageSearch(searchQuery);
-            filter = buildListingFilter(interpretation);
-            searchMode = 'AI-powered search';
-        } else {
-            filter = buildListingFilter({ keywords: [searchQuery] });
-            searchMode = 'Keyword search';
+        const interpretation = await interpretNaturalLanguageSearch(searchQuery);
+        filter = buildListingFilter(interpretation);
+        searchMode = 'AI-powered search';
+        const ratingFilter = {};
+        if (interpretation.minRating !== null) ratingFilter.$gte = interpretation.minRating;
+        if (interpretation.maxRating !== null) ratingFilter.$lte = interpretation.maxRating;
+        if (Object.keys(ratingFilter).length) {
+            const allListings = await Listing.aggregate([
+                { $match: filter },
+                {
+                    $lookup: {
+                        from: Review.collection.name,
+                        localField: 'reviews',
+                        foreignField: '_id',
+                        as: '_searchReviews'
+                    }
+                },
+                { $addFields: { averageRating: { $avg: '$_searchReviews.rating' } } },
+                { $match: { averageRating: ratingFilter } },
+                { $project: { _searchReviews: 0, averageRating: 0 } }
+            ]);
+            return res.render("listings/index.ejs", { allListings, searchQuery, searchMode });
         }
     }
 
     const allListings = await Listing.find(filter);
     res.render("listings/index.ejs", { allListings, searchQuery, searchMode });
+}
+
+module.exports.searchSuggestions = async (req, res) => {
+    const searchQuery = getSearchQuery(req);
+    if (searchQuery.length < 2) {
+        return res.json({ suggestions: [] });
+    }
+
+    try {
+        const suggestions = await generateSearchSuggestions(searchQuery);
+        return res.json({ suggestions });
+    } catch (error) {
+        if (!(error instanceof ExpressError)) {
+            throw error;
+        }
+        return res.status(error.statusCode).json({ error: error.message });
+    }
 }
 
 module.exports.renderNewform = (req, res) => {

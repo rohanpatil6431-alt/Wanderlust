@@ -18,6 +18,43 @@
         width: 20rem;
         border-radius: 25px;
     }
+    .search-container{
+        position: relative;
+    }
+    .search-suggestions{
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 0;
+        right: 0;
+        z-index: 1080;
+        padding: 0.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+    .search-suggestion{
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        border: 0;
+        border-radius: 0.65rem;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+    }
+    .search-suggestion:hover,
+    .search-suggestion:focus-visible{
+        background: rgba(254, 66, 77, 0.12);
+        outline: none;
+    }
+    .search-suggestions-message{
+        margin: 0;
+        padding: 0.65rem 0.85rem;
+        color: #555;
+        font-size: 0.9rem;
+    }
 </style>
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
@@ -37,10 +74,13 @@
 
             <!-- Centered listing search -->
             <div class="position-absolute start-50 translate-middle-x">
-                <form class="d-flex" role="search" action="/listings" method="GET">
-                    <input class="form-control me-2 search-inp" type="search" name="q" placeholder="Search  with  Ai" aria-label="Search listings" maxlength="200" value="<%= typeof searchQuery === 'undefined' ? '' : searchQuery %>" required />
-                    <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-                </form>
+                <div class="search-container">
+                    <form id="listing-search-form" class="d-flex" role="search" action="/listings" method="GET">
+                        <input id="listing-search-input" class="form-control me-2 search-inp" type="search" name="q" placeholder="Search places, countries, ratings..." aria-label="Search listings" aria-controls="listing-search-suggestions" aria-expanded="false" maxlength="200" value="<%= typeof searchQuery === 'undefined' ? '' : searchQuery %>" required />
+                        <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+                    </form>
+                    <div id="listing-search-suggestions" class="search-suggestions" role="listbox" aria-label="AI search suggestions" hidden></div>
+                </div>
             </div>
 
             <!-- Right links -->
