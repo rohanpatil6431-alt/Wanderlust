@@ -131,6 +131,7 @@ Env var names only (never put values in this file or in chat):
 - `SECRET` — session secret
 - `CLOUD_NAME`, `CLOUD_API_KEY`, `CLOUD_API_SECRET` — Cloudinary
 - `NODE_ENV` — `production` toggles dotenv off and the secure session cookie on
+- `GEMINI_API_KEY` — Gemini API key used to interpret natural-language listing searches
 
 ## Views
 
@@ -144,15 +145,16 @@ EJS with `ejs-mate`. Layout: `views/layouts/boilerplate.ejs`.
 
 ## UI that is not a server feature yet
 
-`index` does not filter. It loads every listing.
+The listings index loads every listing unless a search query is provided.
 
 These exist in the templates and client script only:
 
 - Category chips on the listings index
-- Destination search box in the navbar (the form does not query the server)
 - GST toggle: client script swaps the nightly price for `price + 18%`, shown as `₹total (18% GST)`
 
 `Readme.md` describes those as product features. Trust the controllers when they disagree with the README.
+
+The navbar search submits `GET /listings?q=...`. Simple keyword searches filter listing text fields in MongoDB; constraint-style natural-language searches are interpreted by Gemini using `GEMINI_API_KEY` and then applied as MongoDB filters. Keep the key in the deployment environment, never in source control.
 
 ## Layout of the repo
 

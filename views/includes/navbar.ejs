@@ -35,10 +35,10 @@
                 </li>
             </ul>
 
-            <!-- Centered search — position absolute trick -->
+            <!-- Centered listing search -->
             <div class="position-absolute start-50 translate-middle-x">
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2 search-inp" type="search" placeholder="Search Destination"  />
+                <form class="d-flex" role="search" action="/listings" method="GET">
+                    <input class="form-control me-2 search-inp" type="search" name="q" placeholder="Search  with  Ai" aria-label="Search listings" maxlength="200" value="<%= typeof searchQuery === 'undefined' ? '' : searchQuery %>" required />
                     <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
                 </form>
             </div>

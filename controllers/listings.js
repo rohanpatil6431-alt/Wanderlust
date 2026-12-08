@@ -1,11 +1,40 @@
 const Listing = require('../models/listing');
+const ExpressError = require('../utils/ExpressError.js');
+const {
+    buildListingFilter,
+    interpretNaturalLanguageSearch,
+    isNaturalLanguageSearch
+} = require('../utils/listingSearch.js');
 
 const DEFAULT_IMAGE_URL = "https://images.unsplash.com/photo-1501785888041-af3ef285b470";
 
 
 module.exports.index = async (req, res) => {
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings });
+    const rawQuery = req.query.q;
+    if (rawQuery !== undefined && typeof rawQuery !== 'string') {
+        throw new ExpressError(400, 'Search query must be a single text value.');
+    }
+
+    const searchQuery = rawQuery?.trim() || '';
+    if (searchQuery.length > 200) {
+        throw new ExpressError(400, 'Search query must be 200 characters or fewer.');
+    }
+
+    let filter = {};
+    let searchMode = '';
+    if (searchQuery) {
+        if (isNaturalLanguageSearch(searchQuery)) {
+            const interpretation = await interpretNaturalLanguageSearch(searchQuery);
+            filter = buildListingFilter(interpretation);
+            searchMode = 'AI-powered search';
+        } else {
+            filter = buildListingFilter({ keywords: [searchQuery] });
+            searchMode = 'Keyword search';
+        }
+    }
+
+    const allListings = await Listing.find(filter);
+    res.render("listings/index.ejs", { allListings, searchQuery, searchMode });
 }
 
 module.exports.renderNewform = (req, res) => {

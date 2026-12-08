@@ -25,7 +25,7 @@ A production-grade Airbnb-inspired listing platform where users can discover, cr
 - 🖼️ **Image Uploads** — Upload and update listing images via Multer + Cloudinary
 - 🗂️ **Category Filters** — Browse listings by categories like Trending, Mountains, Castles, Farms, and more
 - 💰 **Tax Toggle** — Display prices with or without GST
-- 🔍 **Destination Search** — Search listings by destination
+- 🔍 **Hybrid Listing Search** — Search by listing keywords and destinations, or use natural language such as "places under ₹1500/night" for AI-interpreted price and location filters (requires `GEMINI_API_KEY`)
 - ⚠️ **Validation & Error Handling** — Joi-based request validation with centralized error handling and flash messaging
 - 🔄 **Smart Redirects** — Preserves the intended route and redirects users after login
 
@@ -44,6 +44,7 @@ A production-grade Airbnb-inspired listing platform where users can discover, cr
 | File Uploads | Multer + Cloudinary |
 | Validation | Joi |
 | Flash Messages | connect-flash |
+| Natural-language Search | Gemini API |
 
 ---
 
