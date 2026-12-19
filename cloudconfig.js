@@ -11,7 +11,7 @@ const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
     folder: 'wanderlust_DEV',
-    allowed_formats: ['jpeg', 'png', 'jpg'],
+    format: 'avif',
     public_id: (req, file) => 'computed-filename-using-request',
   },
 });
