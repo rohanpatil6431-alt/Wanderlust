@@ -15,6 +15,7 @@
  "dependencies": {
   "@google/genai": "^3.8.0",
   "cloudinary": "^1.41.3",
+  "compression": "^1.8.2",
   "connect-flash": "^0.1.1",
   "connect-mongo": "^4.1.0",
   "dotenv": "^17.3.1",

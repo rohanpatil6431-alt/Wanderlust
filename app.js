@@ -10,11 +10,9 @@ const dburl = process.env.ATLASDB_URL;
 const path = require('path');
 const methodOverride = require('method-override');
 const ejsMate = require('ejs-mate');
+const compression = require('compression');
 app.engine('ejs', ejsMate);
 const wrapAsync = require('./utils/wrapAsync.js');
-const listingRouter = require('./routes/listing.js');
-const reviewRouter = require('./routes/review.js');
-const userRouter = require('./routes/user.js');
 const DEFAULT_IMAGE_URL = "https://images.unsplash.com/photo-1501785888041-af3ef285b470";
 const session = require('express-session');
 
@@ -39,6 +37,7 @@ async function main() {
 app.set("trust proxy", 1);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.use(compression());
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -78,9 +77,25 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use("/listings", listingRouter);
-app.use("/listings/:id/reviews", reviewRouter);
-app.use("/users", userRouter);
+function lazyRouter(modulePath) {
+    let router;
+
+    return (req, res, next) => {
+        if (!router) {
+            try {
+                router = require(modulePath);
+            } catch (error) {
+                return next(error);
+            }
+        }
+
+        router(req, res, next);
+    };
+}
+
+app.use("/listings/:id/reviews", lazyRouter('./routes/review.js'));
+app.use("/listings", lazyRouter('./routes/listing.js'));
+app.use("/users", lazyRouter('./routes/user.js'));
 
 
 app.use((err, req, res, next) => {

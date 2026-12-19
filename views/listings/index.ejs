@@ -100,10 +100,14 @@
       <p class="text-muted">No listings match that search. Try another destination or price range.</p>
     <% } %>
     <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center ">
-    <% for (let listing of allListings) { %>
+    <% for (let [index, listing] of allListings.entries()) { %>
         <a class="text-decoration-none text-dark" href="/listings/<%= listing._id %>">
    <div class="card listing-card col" >
-  <img src="<%= listing.image.url %>" class="card-img-top " alt="listing" style="height: 20rem; object-fit: cover;">
+  <img src="<%= listing.image.url %>" class="card-img-top " alt="listing"
+    loading="<%= index < 3 ? 'eager' : 'lazy' %>"
+    fetchpriority="<%= index === 0 ? 'high' : 'auto' %>"
+    decoding="async"
+    style="height: 20rem; object-fit: cover;">
   <div class="card-body">
     <p class="card-text plus-jakarta-sans"><b><%= listing.title %></b>
     <br>
