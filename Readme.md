@@ -28,6 +28,17 @@ A production-grade Airbnb-inspired listing platform where users can discover, cr
 - 🔍 **AI Listing Search** — Search by keywords, city, country, nightly price, or average review rating using natural language; debounced AI suggestions appear as you type (requires `GEMINI_API_KEY`)
 - ⚠️ **Validation & Error Handling** — Joi-based request validation with centralized error handling and flash messaging
 - 🔄 **Smart Redirects** — Preserves the intended route and redirects users after login
+- 🚀 **Performance-First Delivery** — Compression, lazy loading, deferred route initialization, and AVIF images keep the experience fast and lightweight
+
+---
+
+## ⚡ System Design
+
+- **Response Compression** — Express compresses responses to reduce payload size and improve transfer speed.
+- **Lazy Image Loading** — Below-the-fold images load only when needed; the first three images load eagerly.
+- **Lazy Routing** — Listing, review, and user routers initialize only when their routes are requested.
+- **AVIF Images** — Cloudinary stores listing uploads in AVIF for smaller, faster image delivery.
+- **Performance Outcome** — Less startup work, lower bandwidth usage, and faster page loads.
 
 ---
 
